@@ -1,7 +1,9 @@
 import api from "../../../config/axios";
-import type { RegisterFormOutput } from "../schemas/register.schema";
+import type { RegisterRequest, RegisterResponse } from "../interfaces";
 
-export async function registerUser(data: RegisterFormOutput) {
-  const res = await api.post("users/signup", data);
+export async function registerUser(
+  data: RegisterRequest,
+): Promise<RegisterResponse> {
+  const res = await api.post<RegisterResponse>("users/signup", data);
   return res.data;
 }

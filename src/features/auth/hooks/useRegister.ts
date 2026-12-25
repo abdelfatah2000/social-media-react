@@ -4,6 +4,7 @@ import { registerUser } from "../api/register";
 import { toast } from "@heroui/react";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
+import type { RegisterRequest } from "../interfaces";
 
 export function useRegister() {
   const [isLoading, setIsLoading] = useState(false);
@@ -13,7 +14,16 @@ export function useRegister() {
     setIsLoading(true);
 
     try {
-      const res = await registerUser(data);
+      const req: RegisterRequest = {
+        name: data.name,
+        username: data.username,
+        email: data.email,
+        dateOfBirth: data.dateOfBirth.toString(),
+        password: data.password,
+        rePassword: data.rePassword,
+        gender: data.gender,
+      };
+      const res = await registerUser(req);
       toast.success(res.message);
       navigate("/auth/login");
       return res;
