@@ -3,9 +3,11 @@ import type { RegisterFormOutput } from "../schemas/register.schema";
 import { registerUser } from "../api/register";
 import { toast } from "@heroui/react";
 import axios from "axios";
+import { useNavigate } from "react-router-dom";
 
 export function useRegister() {
   const [isLoading, setIsLoading] = useState(false);
+  const navigate = useNavigate();
 
   const submitForm = async (data: RegisterFormOutput) => {
     setIsLoading(true);
@@ -13,6 +15,7 @@ export function useRegister() {
     try {
       const res = await registerUser(data);
       toast.success(res.message);
+      navigate("/auth/login");
       return res;
     } catch (error) {
       let msg = "Something went wrong. Please try again.";
