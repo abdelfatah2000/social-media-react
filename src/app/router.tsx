@@ -6,45 +6,57 @@ import Profile from "../features/auth/components/Profile";
 import AuthLayout from "../components/layouts/AuthLayout";
 import LoginForm from "../features/auth/components/LoginForm";
 import RegisterForm from "../features/auth/components/RegisterForm";
+import ProtectedRoute from "../components/guards/ProtectedRoute";
+import GuestRoute from "../components/guards/GuestRoute";
 
 const router = createBrowserRouter([
   {
     path: "",
-    element: <MainLayout />,
+    element: <ProtectedRoute />,
     children: [
       {
-        path: "profile",
-        element: <Profile />,
-      },
-      {
-        index: true,
-        element: <Feed />,
-      },
-      {
-        path: "*",
-        element: <NotFound />,
+        element: <MainLayout />,
+        children: [
+          {
+            path: "profile",
+            element: <Profile />,
+          },
+          {
+            index: true,
+            element: <Feed />,
+          },
+          {
+            path: "*",
+            element: <NotFound />,
+          },
+        ],
       },
     ],
   },
   {
     path: "auth",
-    element: <AuthLayout />,
+    element: <GuestRoute />,
     children: [
       {
-        index: true,
-        element: <LoginForm />,
-      },
-      {
-        path: "login",
-        element: <LoginForm />,
-      },
-      {
-        path: "register",
-        element: <RegisterForm />,
-      },
-      {
-        path: "*",
-        element: <NotFound />,
+        element: <AuthLayout />,
+        children: [
+          {
+            index: true,
+            element: <LoginForm />,
+          },
+          {
+            path: "login",
+            element: <LoginForm />,
+          },
+          {
+            path: "register",
+            element: <RegisterForm />,
+          },
+          {
+            path: "*",
+            element: <NotFound />,
+          },
+        ],
       },
     ],
   },
