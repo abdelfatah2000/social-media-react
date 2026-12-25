@@ -12,14 +12,18 @@ export const registerSchema = z
     email: z.email("Invalid email address"),
     password: z
       .string()
-      .min(6, "Password must be at least 6 characters")
-      .regex(/^(?!\d+$).+$/, "Password must at least has one characters"),
+      .min(8, "Password must be at least 8 characters")
+      .regex(/[A-Z]/, "Password must contain an uppercase letter")
+      .regex(/[a-z]/, "Password must contain a lowercase letter")
+      .regex(/[0-9]/, "Password must contain a number")
+      .regex(/[#?!@$%^&*-]/, "Password must contain a special character"),
     rePassword: z.string().min(1, "Confirm your password"),
     username: z
       .string()
       .trim()
       .min(3, "Username must be at least 3 characters")
       .max(30, "Username must not exceed 30 characters")
+      .regex(/^[a-z0-9_]{3,30}$/, "Invalid username")
       .optional()
       .or(z.literal("")),
     gender: z.enum(["male", "female"]),

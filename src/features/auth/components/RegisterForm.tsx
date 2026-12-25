@@ -8,6 +8,7 @@ import {
   DateField,
   Button,
   DatePicker,
+  Spinner,
 } from "@heroui/react";
 import { getLocalTimeZone, parseDate, today } from "@internationalized/date";
 import { useForm, Controller } from "react-hook-form";
@@ -17,12 +18,14 @@ import {
   type RegisterFormInput,
   type RegisterFormOutput,
 } from "../schemas/register.schema";
+import { useRegister } from "../hooks/useRegister";
 
 export default function RegisterForm() {
+  const { submitForm } = useRegister();
   const {
     register,
     handleSubmit,
-    formState: { errors, isValid },
+    formState: { errors, isValid, isSubmitting },
     control,
   } = useForm<RegisterFormInput, unknown, RegisterFormOutput>({
     defaultValues: {
@@ -34,17 +37,13 @@ export default function RegisterForm() {
       rePassword: "",
       gender: "male",
     },
-    mode: "onTouched",
+    mode: "onChange",
     resolver: zodResolver(registerSchema),
   });
 
   const maxDateOfBirth = today(getLocalTimeZone()).subtract({
     years: 16,
   });
-
-  const onSave = (data: RegisterFormOutput) => {
-    console.log("Form data:", data);
-  };
 
   return (
     <div>
@@ -54,7 +53,7 @@ export default function RegisterForm() {
 
       <p className="text-slate-500 mb-3">It's quick and easy.</p>
 
-      <form className="space-y-3" onSubmit={handleSubmit(onSave)}>
+      <form className="space-y-3" onSubmit={handleSubmit(submitForm)}>
         {/* Name */}
         <TextField isInvalid={!!errors.name} className="w-full">
           <Input
@@ -238,9 +237,17 @@ export default function RegisterForm() {
           fullWidth
           className="bg-primary"
           type="submit"
-          isDisabled={!isValid}
+          isDisabled={!isValid || isSubmitting }
+          isPending={isSubmitting }
         >
-          Create New Account
+          {isSubmitting  ? (
+            <>
+              <Spinner color="current" size="sm" />
+              Creating New Account
+            </>
+          ) : (
+            "Create New Account"
+          )}
         </Button>
       </form>
     </div>
