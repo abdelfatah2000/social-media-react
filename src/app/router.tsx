@@ -1,4 +1,4 @@
-import { createBrowserRouter, RouterProvider } from "react-router-dom";
+import { createBrowserRouter, Navigate, RouterProvider } from "react-router-dom";
 import NotFound from "./routers/NotFound";
 import Feed from "../features/posts/components/Feed";
 import MainLayout from "../components/layouts/MainLayout";
@@ -23,6 +23,10 @@ const router = createBrowserRouter([
           },
           {
             index: true,
+            element: <Navigate to="/feed" replace />,
+          },
+          {
+            path: "feed",
             element: <Feed />,
           },
           {
@@ -42,7 +46,7 @@ const router = createBrowserRouter([
         children: [
           {
             index: true,
-            element: <LoginForm />,
+            element: <Navigate to="/auth/login" replace />,
           },
           {
             path: "login",
