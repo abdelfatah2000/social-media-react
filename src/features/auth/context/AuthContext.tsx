@@ -5,6 +5,7 @@ interface AuthContextType {
   token: string | null;
   user: User | null;
   login: (token: string, user: User) => void;
+  logout: () => void;
   isAuthenticated: boolean;
 }
 
@@ -26,9 +27,16 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     localStorage.setItem("user", JSON.stringify(user));
   };
 
+  const logout = () => {
+    setToken(null);
+    setUser(null);
+    localStorage.removeItem("token");
+    localStorage.removeItem("user");
+  };
+
   return (
     <AuthContext.Provider
-      value={{ login, user, token, isAuthenticated: !!token }}
+      value={{ login, logout, user, token, isAuthenticated: !!token }}
     >
       {children}
     </AuthContext.Provider>
