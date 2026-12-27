@@ -8,6 +8,7 @@ import LoginForm from "../features/auth/components/LoginForm";
 import RegisterForm from "../features/auth/components/RegisterForm";
 import ProtectedRoute from "../components/guards/ProtectedRoute";
 import GuestRoute from "../components/guards/GuestRoute";
+import PostDetails from "../features/posts/components/PostDetails";
 
 const router = createBrowserRouter([
   {
@@ -28,6 +29,10 @@ const router = createBrowserRouter([
           {
             path: "feed",
             element: <Feed />,
+          },
+          {
+            path: "posts/:postId",
+            element: <PostDetails />
           },
           {
             path: "*",

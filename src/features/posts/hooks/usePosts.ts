@@ -1,32 +1,11 @@
-import { useEffect, useState } from "react";
-import type { Post } from "../interfaces/post.interface";
 import { getFeedPosts } from "../api/post";
-import { toast } from "@heroui/react";
-import axios from "axios";
+import { useQuery } from "@tanstack/react-query";
 
 export function usePosts() {
-  const [posts, setPosts] = useState<Post[]>([]);
-  const [isLoading, setIsLoading] = useState(false);
-  const fetchFeed = async () => {
-    try {
-      setIsLoading(true);
-      const res = await getFeedPosts();
-      setPosts(res.data.posts);
-    } catch (error) {
-      let msg = "Something went wrong. Please try again.";
+  const { data, isLoading, error, refetch } = useQuery({
+    queryKey: ["posts", "feed"],
+    queryFn: getFeedPosts,
+  });
 
-      if (axios.isAxiosError(error)) {
-        msg = error.response?.data.message;
-      }
-      console.error("err", error);
-      toast.danger(msg);
-    } finally {
-      setIsLoading(false);
-    }
-  };
-  useEffect(() => {
-    fetchFeed();
-  }, []);
-
-  return { posts, isLoading, refetch: fetchFeed };
+  return { posts: data?.data.posts ?? [], isLoading, error, refetch };
 }

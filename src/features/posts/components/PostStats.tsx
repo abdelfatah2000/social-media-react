@@ -1,15 +1,20 @@
 import { LuRepeat2, LuThumbsUp } from "react-icons/lu";
+import { Link } from "react-router-dom";
 
 interface PostStatsProps {
   likesCount: number;
   commentsCount: number;
   sharesCount: number;
+  postId: string;
+  hideDetails?: boolean;
 }
 
 export default function PostStats({
   likesCount,
   commentsCount,
   sharesCount,
+  postId,
+  hideDetails
 }: PostStatsProps) {
   return (
     <div className="px-4 pb-2 pt-3 text-sm text-slate-500">
@@ -31,6 +36,14 @@ export default function PostStats({
             {sharesCount} shares
           </span>
           <span>{commentsCount} comments</span>
+          {!hideDetails && (
+            <Link
+              to={`/posts/${postId}`}
+              className="rounded-md px-2 py-1 text-xs font-bold text-[#1877f2] hover:bg-[#e7f3ff]"
+            >
+              View details
+            </Link>
+          )}
         </div>
       </div>
     </div>

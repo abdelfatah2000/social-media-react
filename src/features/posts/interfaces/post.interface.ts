@@ -44,3 +44,9 @@ export interface PostsResponse {
     pagination: Pagination;
   };
 }
+
+export interface SinglePostResponse {
+  success: boolean;
+  message: string;
+  data: { post: Post };
+}

@@ -4,7 +4,12 @@ import PostStats from "./PostStats";
 import PostAction from "./PostAction";
 import TopComment from "./TopComment";
 
-export default function PostCard({ post }: { post: Post }) {
+interface PostCardProps {
+  post: Post;
+  hideDetails?: boolean;
+}
+
+export default function PostCard({ post, hideDetails }: PostCardProps) {
   return (
     <article className="overflow-visible rounded-xl border border-slate-200 bg-white shadow-sm">
       {/* PostHeader & Body */}
@@ -37,6 +42,8 @@ export default function PostCard({ post }: { post: Post }) {
         likesCount={post.likesCount}
         commentsCount={post.commentsCount}
         sharesCount={post.sharesCount}
+        postId={post._id}
+        hideDetails={hideDetails}
       />
       <div className="mx-4 border-t border-slate-200"></div>
       <PostAction />
