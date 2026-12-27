@@ -1,5 +1,8 @@
 import PostHeader from "./PostHeader";
 import type { Post } from "../interfaces/post.interface";
+import PostStats from "./PostStats";
+import PostAction from "./PostAction";
+import TopComment from "./TopComment";
 
 export default function PostCard({ post }: { post: Post }) {
   return (
@@ -12,16 +15,32 @@ export default function PostCard({ post }: { post: Post }) {
           privacy={post.privacy}
         />
         {post.body && <div className="mt-3">{post.body}</div>}
-        {post.image && (
-          <div className="max-h-[620px] overflow-hidden border-y border-slate-200">
+      </div>
+      {/* Image if post have one */}
+      {post.image && (
+        <div className="max-h-[620px] overflow-hidden border-y border-slate-200">
+          <button
+            className="group relative block w-full cursor-pointer"
+            type="button"
+          >
             <img
               className="w-full object-cover"
               src={post.image}
               alt={post.body ? post.body : `${post.user.username} post`}
             />
-          </div>
-        )}
-      </div>
+            <span className="pointer-events-none absolute inset-0 bg-black/0 transition group-hover:bg-black/10"></span>
+          </button>
+        </div>
+      )}
+      {/* PostStats */}
+      <PostStats
+        likesCount={post.likesCount}
+        commentsCount={post.commentsCount}
+        sharesCount={post.sharesCount}
+      />
+      <div className="mx-4 border-t border-slate-200"></div>
+      <PostAction />
+      {post.topComment && <TopComment topComment={post.topComment} />}
     </article>
   );
 }

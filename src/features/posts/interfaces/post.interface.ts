@@ -7,7 +7,7 @@ export interface PostUser {
   photo: string;
 }
 
-interface TopComment {
+export interface TopComment {
   _id: string;
   content: string;
   commentCreator: PostUser;
@@ -28,7 +28,7 @@ export interface Post {
   likesCount: number;
   commentsCount: number;
   sharesCount: number;
-  topComment: TopComment;
+  topComment: TopComment | null;
   isShare: boolean;
   id: string;
   bookmarked: string;
