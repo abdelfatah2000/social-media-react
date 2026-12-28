@@ -1,4 +1,3 @@
-import React from "react";
 import { authData } from "../config/auth";
 
 export default function AuthComponent() {

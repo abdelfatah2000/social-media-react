@@ -22,7 +22,7 @@ export default function PostCard({ post, hideDetails }: PostCardProps) {
         {post.body && <div className="mt-3">{post.body}</div>}
       </div>
       {/* Image if post have one */}
-      {post.image && (
+      {post.image && !post.sharedPost && (
         <div className="max-h-[620px] overflow-hidden border-y border-slate-200">
           <button
             className="group relative block w-full cursor-pointer"
@@ -31,10 +31,52 @@ export default function PostCard({ post, hideDetails }: PostCardProps) {
             <img
               className="w-full object-cover"
               src={post.image}
-              alt={post.body ? post.body : `${post.user.username} post`}
+              alt={post.body ? post.body : `${post.user.name} post`}
             />
             <span className="pointer-events-none absolute inset-0 bg-black/0 transition group-hover:bg-black/10"></span>
           </button>
+        </div>
+      )}
+      {/* Shared post */}
+      {post.sharedPost && (
+        <div className="mx-4 my-3 overflow-hidden rounded-xl border border-slate-200 bg-slate-50">
+          <div className="p-3">
+            <PostHeader
+              user={post.sharedPost.user}
+              createdAt={post.sharedPost.createdAt}
+              privacy={post.sharedPost.privacy}
+              sharedPost={post.sharedPost}
+            />
+            {post.sharedPost.body && (
+              <p className="whitespace-pre-wrap text-sm leading-relaxed text-slate-800">
+                {post.sharedPost.body}
+              </p>
+            )}
+          </div>
+          {post.sharedPost.image && (
+            <div className="border-t border-slate-200">
+              <button
+                className="group relative block w-full cursor-pointer"
+                type="button"
+              >
+                <img
+                  className="max-h-[560px] w-full object-cover"
+                  src={post.sharedPost.image}
+                  alt={
+                    post.sharedPost.body
+                      ? post.sharedPost.body
+                      : `${post.sharedPost.user.name} post`
+                  }
+                />
+                <span className="pointer-events-none absolute inset-0 bg-black/0 transition group-hover:bg-black/10"></span>
+              </button>
+            </div>
+          )}
+        </div>
+      )}
+      {post.isShare && !post.sharedPost && (
+        <div className="mx-4 my-3 rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm text-slate-500">
+          Original post is unavailable.
         </div>
       )}
       {/* PostStats */}

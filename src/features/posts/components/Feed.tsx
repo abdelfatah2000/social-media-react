@@ -2,7 +2,6 @@ import Sidebar from "../../sidebar/components/Sidebar";
 import { usePosts } from "../hooks/usePosts";
 import CreatePost from "./CreatePost";
 import PostCard from "./PostCard";
-import LoadingSpinner from "../../../components/ui/LoadingSpinner";
 import PostCardSkeleton from "./PostCardSkeleton";
 
 export default function Feed() {

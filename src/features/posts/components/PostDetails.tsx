@@ -6,7 +6,7 @@ import PostCard from "./PostCard";
 
 export default function PostDetails() {
   const { postId } = useParams();
-  const { post, isLoading, error } = usePost(postId);
+  const { post, isLoading } = usePost(postId);
 
   if (isLoading) {
     return (
@@ -27,7 +27,13 @@ export default function PostDetails() {
           Back
         </Link>
 
-        <PostCard post={post!} hideDetails={true} />
+        {post ? (
+          <PostCard post={post} hideDetails={true} />
+        ) : (
+          <div className="rounded-xl border border-slate-200 bg-white p-6 text-center text-sm text-slate-500 shadow-sm">
+            This post is unavailable.
+          </div>
+        )}
       </div>
     </main>
   );

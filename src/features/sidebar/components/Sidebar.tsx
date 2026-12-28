@@ -1,8 +1,5 @@
 import { LuNewspaper } from "react-icons/lu";
 import { NavLink } from "react-router-dom";
-import { RiSparkling2Line } from "react-icons/ri";
-import { FaEarthAfrica } from "react-icons/fa6";
-import { CiBookmark } from "react-icons/ci";
 
 export default function Sidebar() {
   return (
