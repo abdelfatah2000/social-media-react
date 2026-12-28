@@ -1,6 +1,7 @@
 import { Outlet } from "react-router-dom";
 import CreatePost from "../../features/posts/components/CreatePost";
 import Sidebar from "../../features/sidebar/components/Sidebar";
+import SuggestedUsersSlide from "../../features/users/components/SuggestedUsersSlide";
 
 export default function FeedLayout() {
   return (
@@ -13,6 +14,7 @@ export default function FeedLayout() {
             <Outlet />
           </div>
         </section>
+        <SuggestedUsersSlide />
       </div>
     </>
   );

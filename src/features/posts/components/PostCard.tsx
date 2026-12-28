@@ -18,6 +18,7 @@ export default function PostCard({ post, hideDetails }: PostCardProps) {
           user={post.user}
           createdAt={post.createdAt}
           privacy={post.privacy}
+          postUserId={post.user._id}
         />
         {post.body && <div className="mt-3">{post.body}</div>}
       </div>
@@ -45,6 +46,7 @@ export default function PostCard({ post, hideDetails }: PostCardProps) {
               user={post.sharedPost.user}
               createdAt={post.sharedPost.createdAt}
               privacy={post.sharedPost.privacy}
+              postUserId={post.user._id}
               sharedPost={post.sharedPost}
             />
             {post.sharedPost.body && (

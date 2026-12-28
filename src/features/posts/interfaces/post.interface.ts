@@ -1,4 +1,8 @@
-import type { Pagination } from "../../../interfaces/api.interface";
+import type {
+  GetAllResponse,
+  GetOneResponse,
+  Pagination,
+} from "../../../interfaces/api.interface";
 export type Privacy = "public" | "following" | "only_me";
 export type FeedParams = "me" | "following" | "all";
 
@@ -37,18 +41,14 @@ export interface Post {
   createdAt: string;
 }
 
-export interface PostsResponse {
-  success: boolean;
-  message: string;
-  data: { posts: Post[] };
-  meta: {
-    feedMode: string;
-    pagination: Pagination;
+export type PostsResponse = GetAllResponse<Post> & {
+  data: {
+    posts: Post[];
   };
-}
+};
 
-export interface SinglePostResponse {
-  success: boolean;
-  message: string;
-  data: { post: Post };
-}
+export type SinglePostResponse = GetOneResponse<Post> & {
+  data: {
+    post: Post;
+  };
+};
