@@ -1,5 +1,7 @@
 import type { Pagination } from "../../../interfaces/api.interface";
 export type Privacy = "public" | "following" | "only_me";
+export type FeedParams = "me" | "following" | "all";
+
 export interface PostUser {
   _id: string;
   name: string;

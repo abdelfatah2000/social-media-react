@@ -38,7 +38,7 @@ export default function PostStats({
           <span>{commentsCount} comments</span>
           {!hideDetails && (
             <Link
-              to={`/posts/${postId}`}
+              to={`/post/${postId}`}
               className="rounded-md px-2 py-1 text-xs font-bold text-[#1877f2] hover:bg-[#e7f3ff]"
             >
               View details

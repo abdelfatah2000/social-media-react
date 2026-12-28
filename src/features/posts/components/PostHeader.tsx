@@ -55,7 +55,7 @@ export default function PostHeader({
       </div>
       {sharedPost && (
         <Link
-          to={`/posts/${sharedPost._id}`}
+          to={`/post/${sharedPost._id}`}
           className="ml-auto inline-flex items-center gap-1 rounded-lg px-2 py-1 text-xs font-bold text-[#1877f2] hover:bg-[#e7f3ff]"
         >
           Original Post <LuExternalLink />

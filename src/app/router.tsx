@@ -1,4 +1,8 @@
-import { createBrowserRouter, Navigate, RouterProvider } from "react-router-dom";
+import {
+  createBrowserRouter,
+  Navigate,
+  RouterProvider,
+} from "react-router-dom";
 import NotFound from "./routers/NotFound";
 import Feed from "../features/posts/components/Feed";
 import MainLayout from "../components/layouts/MainLayout";
@@ -9,6 +13,7 @@ import RegisterForm from "../features/auth/components/RegisterForm";
 import ProtectedRoute from "../components/guards/ProtectedRoute";
 import GuestRoute from "../components/guards/GuestRoute";
 import PostDetails from "../features/posts/components/PostDetails";
+import FeedLayout from "../components/layouts/FeedLayout";
 
 const router = createBrowserRouter([
   {
@@ -19,20 +24,33 @@ const router = createBrowserRouter([
         element: <MainLayout />,
         children: [
           {
-            path: "profile",
-            element: <Profile />,
+            element: <FeedLayout />,
+            children: [
+              {
+                path: "feed",
+                element: <Feed only={"following"} />,
+              },
+              {
+                path: "my-posts",
+                element: <Feed only={"me"} />,
+              },
+              {
+                path: "community",
+                element: <Feed only={"all"} />,
+              },
+            ],
           },
           {
             index: true,
             element: <Navigate to="/feed" replace />,
           },
           {
-            path: "feed",
-            element: <Feed />,
+            path: "post/:postId",
+            element: <PostDetails />,
           },
           {
-            path: "posts/:postId",
-            element: <PostDetails />
+            path: "profile",
+            element: <Profile />,
           },
           {
             path: "*",

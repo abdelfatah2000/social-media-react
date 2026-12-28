@@ -1,4 +1,4 @@
-import { LuNewspaper } from "react-icons/lu";
+import { LuNewspaper, LuSparkles, LuEarth } from "react-icons/lu";
 import { NavLink } from "react-router-dom";
 
 export default function Sidebar() {
@@ -36,7 +36,34 @@ export default function Sidebar() {
           <LuNewspaper />
           Feed
         </NavLink>
-        
+
+        <NavLink
+          to="/my-posts"
+          className={({ isActive }) =>
+            `flex w-full items-center gap-3 rounded-xl px-3 py-2 text-sm font-bold transition ${
+              isActive
+                ? "bg-[#e7f3ff] text-[#1877f2]"
+                : "text-slate-700 hover:bg-slate-100 bg-slate-50"
+            }`
+          }
+        >
+          <LuSparkles color="#c1877f2" />
+          My Posts
+        </NavLink>
+
+                <NavLink
+          to="/community"
+          className={({ isActive }) =>
+            `flex w-full items-center gap-3 rounded-xl px-3 py-2 text-sm font-bold transition ${
+              isActive
+                ? "bg-[#e7f3ff] text-[#1877f2]"
+                : "text-slate-700 hover:bg-slate-100 bg-slate-50"
+            }`
+          }
+        >
+          <LuEarth color="#c1877f2" />
+          Community
+        </NavLink>
       </div>
     </aside>
   );
