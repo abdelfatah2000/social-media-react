@@ -1,8 +1,8 @@
 import type {
   GetAllResponse,
   GetOneResponse,
-  Pagination,
 } from "../../../interfaces/api.interface";
+import type { TopComment } from "../../comments/interfaces/commnet.interface";
 export type Privacy = "public" | "following" | "only_me";
 export type FeedParams = "me" | "following" | "all";
 
@@ -12,17 +12,6 @@ export interface PostUser {
   username?: string;
   photo: string;
 }
-
-export interface TopComment {
-  _id: string;
-  content: string;
-  commentCreator: PostUser;
-  post: string;
-  parentComment: string | null;
-  likes: string[];
-  createdAt: string;
-}
-
 export interface Post {
   _id: string;
   body?: string;

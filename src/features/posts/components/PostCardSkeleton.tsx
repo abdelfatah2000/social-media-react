@@ -1,5 +1,3 @@
-// src/features/posts/components/PostCardSkeleton.tsx
-
 export default function PostCardSkeleton() {
   return (
     <article className="animate-pulse rounded-xl border border-slate-200 bg-white p-4 shadow-sm">

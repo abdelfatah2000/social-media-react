@@ -38,7 +38,7 @@ export default function SuggestedUserItem({
               {suggestedUser.name}
             </div>
             <div className="truncate text-xs text-slate-500">
-              @{suggestedUser.name}
+              @{suggestedUser.username}
             </div>
           </div>
         </Link>

@@ -1,15 +1,24 @@
+import { useState } from "react";
 import PostHeader from "./PostHeader";
 import type { Post } from "../interfaces/post.interface";
 import PostStats from "./PostStats";
 import PostAction from "./PostAction";
-import TopComment from "./TopComment";
+import TopComment from "../../comments/components/TopComment";
+import CommentSection from "../../comments/components/CommentSection";
 
 interface PostCardProps {
   post: Post;
   hideDetails?: boolean;
+  showCommentByDefault?: boolean;
 }
 
-export default function PostCard({ post, hideDetails }: PostCardProps) {
+export default function PostCard({
+  post,
+  hideDetails,
+  showCommentByDefault = false,
+}: PostCardProps) {
+  const [showComments, setShowComments] = useState(showCommentByDefault);
+
   return (
     <article className="overflow-visible rounded-xl border border-slate-200 bg-white shadow-sm">
       {/* PostHeader & Body */}
@@ -90,8 +99,15 @@ export default function PostCard({ post, hideDetails }: PostCardProps) {
         hideDetails={hideDetails}
       />
       <div className="mx-4 border-t border-slate-200"></div>
-      <PostAction />
-      {post.topComment && <TopComment topComment={post.topComment} />}
+      <PostAction
+        isCommentsOpen={showComments}
+        onCommentClick={() => setShowComments((prev) => !prev)}
+      />
+      {showComments ? (
+        <CommentSection postId={post._id} />
+      ) : (
+        post.topComment && <TopComment topComment={post.topComment} />
+      )}
     </article>
   );
 }
