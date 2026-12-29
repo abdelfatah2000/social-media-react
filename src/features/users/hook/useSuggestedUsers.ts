@@ -7,5 +7,5 @@ export function useSuggestedUsers(limit: number) {
     queryFn: () => getSuggestedUsers(limit),
   });
 
-  return { data, isLoading };
+  return { users: data?.data.suggestions ?? [], isLoading };
 }
