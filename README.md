@@ -7,49 +7,59 @@ A social media frontend application built with React, TypeScript, and Vite.
 - **React 19** with TypeScript
 - **Vite 8** — build tool and dev server
 - **Tailwind CSS 4** — utility-first styling
-- **HeroUI** — component library
+- **HeroUI 3** — component library (on React Aria Components)
 - **React Router 7** — client-side routing
-- **React Hook Form** + **Zod** — form handling and validation
+- **React Hook Form** + **Zod 4** — form handling and validation
 - **Axios** — HTTP client
-- **TanStack React Query** — server state management and caching
+- **TanStack React Query 5** — server state management and caching
+- **date-fns** — date formatting
+- **react-icons** / **@gravity-ui/icons** — iconography
 
 ## Project Structure
 
 ```
 src/
-├── app/                        # App entry, router configuration
+├── app/                        # App entry and router configuration
 │   ├── App.tsx
 │   ├── router.tsx
-│   └── routers/                # Route-level pages (NotFound, etc.)
+│   └── routers/                # Route-level pages (NotFound)
 ├── components/                 # Shared components
 │   ├── guards/                 # ProtectedRoute, GuestRoute
-│   ├── layouts/                # Layout wrappers (MainLayout, AuthLayout)
-│   └── ui/                     # Reusable UI (LoadingSpinner, etc.)
-├── config/                     # App configuration
-│   └── axios.ts                # Axios instance
+│   ├── layouts/                # MainLayout, AuthLayout, FeedLayout, Navbar
+│   └── ui/                     # Reusable UI (LoadingSpinner)
+├── config/
+│   ├── axios.ts                # api (token interceptor) + publicApi instances
+│   └── auth.ts                 # Branding / marketing copy for auth screens
+├── interfaces/
+│   └── api.interface.ts        # Shared API response types
 └── features/                   # Feature modules
-    ├── auth/                   # Authentication feature
-    │   ├── components/         # LoginForm, RegisterForm, Profile
-    │   ├── schemas/            # Zod validation schemas
-    │   └── index.ts
-    └── posts/                  # Posts feature
-        ├── components/
-        │   ├── Feed.tsx                # Post feed page
-        │   ├── CreatePost.tsx          # New post form
-        │   ├── PostCard.tsx            # Single post card
-        │   ├── PostCardSkeleton.tsx    # Loading skeleton
-        │   ├── PostHeader.tsx          # Post author & timestamp
-        │   ├── PostStats.tsx           # Likes, comments, shares, view details
-        │   ├── PostAction.tsx          # Like, comment, share buttons
-        │   ├── PostDetails.tsx         # Full post details page
-        │   └── TopComment.tsx          # Top comment preview
-        ├── api/
-        │   └── post.ts                # API functions (getFeedPosts, etc.)
-        ├── hooks/
-        │   ├── usePosts.ts            # Feed posts query
-        │   └── usePost.ts             # Single post by ID query
-        └── interfaces/
-            └── post.interface.ts      # Post, PostUser, TopComment types
+    ├── auth/
+    │   ├── api/                # login, register
+    │   ├── components/         # LoginForm, RegisterForm, AuthTabs, Profile
+    │   ├── context/            # AuthContext (token + user in localStorage)
+    │   ├── hooks/              # useLogin, useRegister
+    │   ├── interfaces/         # auth, register, user types
+    │   └── schemas/            # Zod validation schemas
+    ├── posts/
+    │   ├── api/post.ts         # getFeedPosts, getPostById
+    │   ├── components/         # Feed, CreatePost, PostCard, PostCardSkeleton,
+    │   │                       # PostHeader, PostStats, PostAction, PostDetails
+    │   ├── hooks/              # usePosts, usePost
+    │   └── interfaces/         # Post, PostUser, feed params, responses
+    ├── comments/
+    │   ├── api/comments.api.ts # getComments (paginated, 5 per page)
+    │   ├── components/         # CommentSection, CommentItem, AddComment,
+    │   │                       # CommentSkeleton, TopComment
+    │   ├── hooks/              # useComments
+    │   └── interfaces/         # Comment types
+    ├── users/
+    │   ├── api/users.api.ts    # getSuggestedUsers
+    │   ├── components/         # SuggetedUsers, SuggestedUsersSlide,
+    │   │                       # SuggestedUserItem, SuggestedUserSkeleton
+    │   ├── hook/               # useSuggestedUsers
+    │   └── interfaces/         # Suggested user types
+    └── sidebar/
+        └── components/         # Sidebar (feed navigation)
 ```
 
 ## Getting Started
@@ -63,6 +73,14 @@ src/
 
 ```bash
 npm install
+```
+
+### Environment Variables
+
+Create a `.env` file in the project root:
+
+```bash
+VITE_API_BASE_URL=https://your-api-host/api/v1/
 ```
 
 ### Development
@@ -91,12 +109,32 @@ npm run lint
 
 ## Routes
 
-| Path               | Page           | Guard     |
-| ------------------ | -------------- | --------- |
-| `/`                | Redirect /feed | Protected |
-| `/feed`            | Feed           | Protected |
-| `/posts/:postId`   | Post Details   | Protected |
-| `/profile`         | User Profile   | Protected |
-| `/auth/login`      | Login          | Guest     |
-| `/auth/register`   | Register       | Guest     |
-| `*`                | 404 Not Found  | —         |
+| Path            | Page                      | Layout              | Guard     |
+| --------------- | ------------------------- | ------------------- | --------- |
+| `/`             | Redirect → `/feed`        | MainLayout          | Protected |
+| `/feed`         | Feed (following)          | MainLayout + Feed   | Protected |
+| `/my-posts`     | Feed (own posts)          | MainLayout + Feed   | Protected |
+| `/community`    | Feed (all posts)          | MainLayout + Feed   | Protected |
+| `/post/:postId` | Post details + comments   | MainLayout          | Protected |
+| `/profile`      | User profile              | MainLayout          | Protected |
+| `/suggestions`  | Suggested users           | MainLayout          | Protected |
+| `/auth`         | Redirect → `/auth/login`  | AuthLayout          | Guest     |
+| `/auth/login`   | Login                     | AuthLayout          | Guest     |
+| `/auth/register`| Register                  | AuthLayout          | Guest     |
+| `*`             | 404 Not Found             | —                   | —         |
+
+## Authentication
+
+`AuthContext` holds the token and user, persisted in `localStorage`. The
+configured axios instance (`src/config/axios.ts`) attaches the stored token to
+every request via a `token` header; `publicApi` is used for unauthenticated
+calls. `ProtectedRoute` and `GuestRoute` gate the two route trees.
+
+## API Endpoints Used
+
+| Method | Endpoint                 | Used by                    |
+| ------ | ------------------------ | -------------------------- |
+| GET    | `posts/feed/?only=`      | Feed (`following`/`me`/`all`) |
+| GET    | `posts/:postId`          | Post details               |
+| GET    | `posts/:postId/comments` | Comment section (paginated) |
+| GET    | `users/suggestions`      | Suggested users            |
