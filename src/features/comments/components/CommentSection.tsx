@@ -35,7 +35,7 @@ export default function CommentSection({ postId }: { postId: string }) {
           </div>
         )}
       </div>
-      <AddComment name={user?.name!} photo={user?.photo!} />
+      <AddComment name={user?.name!} photo={user?.photo!} postId={postId} />
     </div>
   );
 }

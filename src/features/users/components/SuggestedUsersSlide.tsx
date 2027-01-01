@@ -46,7 +46,11 @@ export default function SuggestedUsersSlide() {
               ))
             : users &&
               users.map((user) => (
-                <SuggestedUserItem suggestedUser={user} variant="compact" />
+                <SuggestedUserItem
+                  suggestedUser={user}
+                  key={user._id}
+                  variant="compact"
+                />
               ))}
         </div>
         <Link

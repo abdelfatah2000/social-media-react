@@ -1,13 +1,15 @@
+import { useState } from "react";
 import { Button } from "react-aria-components";
 import { LuImage, LuSendHorizontal, LuSmile } from "react-icons/lu";
-
-export default function AddComment({
-  name,
-  photo,
-}: {
+import useAddComment from "../hooks/useAddComment";
+interface AddCommentProps {
   name: string;
   photo: string;
-}) {
+  postId: string;
+}
+export default function AddComment({ name, photo, postId }: AddCommentProps) {
+  const [comment, setComment] = useState("");
+  const { addComment, isCommenting } = useAddComment(postId, comment);
   return (
     <div className="mt-3">
       <div className="flex items-start gap-2">
@@ -21,6 +23,7 @@ export default function AddComment({
             rows={1}
             className="max-h-[140px] min-h-[40px] w-full resize-none bg-transparent px-2 py-1.5 text-sm leading-5 outline-none placeholder:text-slate-500"
             placeholder={`Comment as ${name}...`}
+            onChange={(e) => setComment(e.target.value)}
           ></textarea>
           <div className="mt-1 flex items-center justify-between">
             <div className="flex items-center gap-1">
@@ -34,7 +37,11 @@ export default function AddComment({
                 <LuSmile />
               </Button>
             </div>
-            <Button className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#1877f2] text-white shadow-sm transition hover:bg-[#166fe5] disabled:cursor-not-allowed disabled:bg-[#9ec5ff] disabled:opacity-100">
+            <Button
+              className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#1877f2] text-white shadow-sm transition hover:bg-[#166fe5] disabled:cursor-not-allowed disabled:bg-[#9ec5ff] disabled:opacity-100"
+              onClick={() => addComment()}
+              isDisabled={isCommenting || !comment}
+            >
               <LuSendHorizontal />
             </Button>
           </div>
