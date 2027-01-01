@@ -11,6 +11,7 @@ const queryClient = new QueryClient({
       retry: 1,
       staleTime: 10 * 60 * 1000, // 10 min
       gcTime: 15 * 60 * 1000, // garbage collector 15 min (remove data from cache)
+      refetchOnReconnect: true,
     },
   },
 });

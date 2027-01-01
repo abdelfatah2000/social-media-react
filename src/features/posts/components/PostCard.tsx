@@ -5,6 +5,8 @@ import PostStats from "./PostStats";
 import PostAction from "./PostAction";
 import TopComment from "../../comments/components/TopComment";
 import CommentSection from "../../comments/components/CommentSection";
+import useToggleLike from "../hooks/useToggleLike";
+import { useAuth } from "../../auth/context/AuthContext";
 
 interface PostCardProps {
   post: Post;
@@ -18,6 +20,10 @@ export default function PostCard({
   showCommentByDefault = false,
 }: PostCardProps) {
   const [showComments, setShowComments] = useState(showCommentByDefault);
+  const { likePost } = useToggleLike(post._id);
+  const { user } = useAuth();
+
+  const isLiked = !!user && post.likes.includes(user._id);
 
   return (
     <article className="overflow-visible rounded-xl border border-slate-200 bg-white shadow-sm">
@@ -102,6 +108,8 @@ export default function PostCard({
       <PostAction
         isCommentsOpen={showComments}
         onCommentClick={() => setShowComments((prev) => !prev)}
+        isLiked={isLiked}
+        onLikePost={likePost}
       />
       {showComments ? (
         <CommentSection postId={post._id} />
