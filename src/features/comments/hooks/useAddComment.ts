@@ -1,10 +1,10 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { addComment } from "../api/comments.api";
 
-export default function useAddComment(postId: string, content: string) {
+export default function useAddComment(postId: string) {
   const queryClient = useQueryClient();
   const { mutate, isPending } = useMutation({
-    mutationFn: () => addComment(postId, content),
+    mutationFn: (content: string) => addComment(postId, content),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["posts"] });
       queryClient.invalidateQueries({ queryKey: ["comments", postId] });

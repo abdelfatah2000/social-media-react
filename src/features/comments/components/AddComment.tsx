@@ -9,7 +9,13 @@ interface AddCommentProps {
 }
 export default function AddComment({ name, photo, postId }: AddCommentProps) {
   const [comment, setComment] = useState("");
-  const { addComment, isCommenting } = useAddComment(postId, comment);
+  const { addComment, isCommenting } = useAddComment(postId);
+
+  const handleSubmit = () => {
+    addComment(comment, {
+      onSuccess: () => setComment(""),
+    });
+  };
   return (
     <div className="mt-3">
       <div className="flex items-start gap-2">
@@ -24,6 +30,7 @@ export default function AddComment({ name, photo, postId }: AddCommentProps) {
             className="max-h-[140px] min-h-[40px] w-full resize-none bg-transparent px-2 py-1.5 text-sm leading-5 outline-none placeholder:text-slate-500"
             placeholder={`Comment as ${name}...`}
             onChange={(e) => setComment(e.target.value)}
+            value={comment}
           ></textarea>
           <div className="mt-1 flex items-center justify-between">
             <div className="flex items-center gap-1">
@@ -39,8 +46,8 @@ export default function AddComment({ name, photo, postId }: AddCommentProps) {
             </div>
             <Button
               className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#1877f2] text-white shadow-sm transition hover:bg-[#166fe5] disabled:cursor-not-allowed disabled:bg-[#9ec5ff] disabled:opacity-100"
-              onClick={() => addComment()}
-              isDisabled={isCommenting || !comment}
+              onClick={handleSubmit}
+              isDisabled={isCommenting || !comment.trim()}
             >
               <LuSendHorizontal />
             </Button>
