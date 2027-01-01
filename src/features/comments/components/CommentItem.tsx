@@ -1,5 +1,5 @@
 import { differenceInHours, formatDistanceToNow } from "date-fns";
-import type { Comment } from "../interfaces/commnet.interface";
+import type { Comment } from "../interfaces/comment.interface";
 
 export default function CommentItem({ comment }: { comment: Comment }) {
   const formatCommentTime = (date: string): string => {

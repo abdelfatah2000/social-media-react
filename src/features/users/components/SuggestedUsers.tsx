@@ -1,10 +1,10 @@
 import { LuArrowLeft, LuUsers } from "react-icons/lu";
 import { Link } from "react-router-dom";
-import { useSuggestedUsers } from "../hook/useSuggestedUsers";
+import { useSuggestedUsers } from "../hooks/useSuggestedUsers";
 import SuggestedUserSkeleton from "./SuggestedUserSkeleton";
 import SuggestedUserItem from "./SuggestedUserItem";
 
-export default function SuggetedUsers() {
+export default function SuggestedUsers() {
   const { users, isLoading } = useSuggestedUsers(20);
 
   return (

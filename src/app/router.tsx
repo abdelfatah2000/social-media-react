@@ -14,7 +14,7 @@ import ProtectedRoute from "../components/guards/ProtectedRoute";
 import GuestRoute from "../components/guards/GuestRoute";
 import PostDetails from "../features/posts/components/PostDetails";
 import FeedLayout from "../components/layouts/FeedLayout";
-import SuggetedUsers from "../features/users/components/SuggetedUsers";
+import SuggestedUsers from "../features/users/components/SuggestedUsers";
 
 const router = createBrowserRouter([
   {
@@ -55,7 +55,7 @@ const router = createBrowserRouter([
           },
           {
             path: "suggestions",
-            element: <SuggetedUsers />,
+            element: <SuggestedUsers />,
           },
           {
             path: "*",

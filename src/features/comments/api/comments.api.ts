@@ -2,7 +2,7 @@ import api from "../../../config/axios";
 import type {
   CommentsResposne,
   CreateCommentReponse,
-} from "../interfaces/commnet.interface";
+} from "../interfaces/comment.interface";
 
 export async function getComments(
   postId: string,

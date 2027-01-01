@@ -1,4 +1,4 @@
-import type { TopComment } from "../interfaces/commnet.interface";
+import type { TopComment } from "../interfaces/comment.interface";
 
 export default function TopComment({ topComment }: { topComment: TopComment }) {
   return (

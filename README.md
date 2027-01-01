@@ -41,22 +41,23 @@ src/
     │   ├── interfaces/         # auth, register, user types
     │   └── schemas/            # Zod validation schemas
     ├── posts/
-    │   ├── api/post.ts         # getFeedPosts, getPostById
+    │   ├── api/                # post.ts (feed, by id), likes.api.ts (toggle like)
     │   ├── components/         # Feed, CreatePost, PostCard, PostCardSkeleton,
     │   │                       # PostHeader, PostStats, PostAction, PostDetails
-    │   ├── hooks/              # usePosts, usePost
-    │   └── interfaces/         # Post, PostUser, feed params, responses
+    │   ├── hooks/              # usePosts, usePost, useToggleLike
+    │   ├── utils/PostCache.ts  # Cache helpers for optimistic like updates
+    │   └── interfaces/         # Post, PostUser, feed params, like + responses
     ├── comments/
-    │   ├── api/comments.api.ts # getComments (paginated, 5 per page)
+    │   ├── api/comments.api.ts # getComments (paginated, 5/page), addComment
     │   ├── components/         # CommentSection, CommentItem, AddComment,
     │   │                       # CommentSkeleton, TopComment
-    │   ├── hooks/              # useComments
+    │   ├── hooks/              # useComments, useAddComment
     │   └── interfaces/         # Comment types
     ├── users/
     │   ├── api/users.api.ts    # getSuggestedUsers
-    │   ├── components/         # SuggetedUsers, SuggestedUsersSlide,
+    │   ├── components/         # SuggestedUsers, SuggestedUsersSlide,
     │   │                       # SuggestedUserItem, SuggestedUserSkeleton
-    │   ├── hook/               # useSuggestedUsers
+    │   ├── hooks/              # useSuggestedUsers
     │   └── interfaces/         # Suggested user types
     └── sidebar/
         └── components/         # Sidebar (feed navigation)
@@ -132,9 +133,25 @@ calls. `ProtectedRoute` and `GuestRoute` gate the two route trees.
 
 ## API Endpoints Used
 
-| Method | Endpoint                 | Used by                    |
-| ------ | ------------------------ | -------------------------- |
+| Method | Endpoint                 | Used by                       |
+| ------ | ------------------------ | ----------------------------- |
 | GET    | `posts/feed/?only=`      | Feed (`following`/`me`/`all`) |
-| GET    | `posts/:postId`          | Post details               |
-| GET    | `posts/:postId/comments` | Comment section (paginated) |
-| GET    | `users/suggestions`      | Suggested users            |
+| GET    | `posts/:postId`          | Post details                  |
+| PUT    | `posts/:postId/like`     | Like / unlike a post          |
+| GET    | `posts/:postId/comments` | Comment section (paginated)   |
+| POST   | `posts/:postId/comments` | Add a comment                 |
+| GET    | `users/suggestions`      | Suggested users               |
+
+## Server State & Caching
+
+All server data goes through TanStack Query, keyed by `["posts", ...]` and
+`["comments", postId]`.
+
+- **Likes** (`useToggleLike`) update optimistically: `onMutate` cancels in-flight
+  `posts` queries, snapshots them, and rewrites every matching cache entry via
+  the helpers in `posts/utils/PostCache.ts` — which patch a post in both the
+  feed-list and single-post response shapes. `onError` restores the snapshot.
+  Clicks on the same post are serialized with a mutation `scope`, so different
+  posts can still mutate in parallel.
+- **Comments** (`useAddComment`) take the simpler path: on success they
+  invalidate `posts` and `comments` for that post and refetch.

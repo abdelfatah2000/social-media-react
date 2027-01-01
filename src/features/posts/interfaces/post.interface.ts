@@ -2,7 +2,7 @@ import type {
   GetAllResponse,
   GetOneResponse,
 } from "../../../interfaces/api.interface";
-import type { TopComment } from "../../comments/interfaces/commnet.interface";
+import type { TopComment } from "../../comments/interfaces/comment.interface";
 export type Privacy = "public" | "following" | "only_me";
 export type FeedParams = "me" | "following" | "all";
 

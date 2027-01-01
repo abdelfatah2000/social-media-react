@@ -2,7 +2,7 @@ import { LuSearch, LuUsers } from "react-icons/lu";
 import { SearchField } from "@heroui/react";
 import { Link } from "react-router-dom";
 import SuggestedUserItem from "./SuggestedUserItem";
-import { useSuggestedUsers } from "../hook/useSuggestedUsers";
+import { useSuggestedUsers } from "../hooks/useSuggestedUsers";
 import SuggestedUserSkeleton from "./SuggestedUserSkeleton";
 
 export default function SuggestedUsersSlide() {
